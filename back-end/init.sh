@@ -1,0 +1,17 @@
+#!/bin/bash
+set -e
+
+
+cp .env.example .env
+composer install
+
+php artisan key:generate
+
+# Run Laravel migrations
+php artisan migrate:fresh --seed
+
+# (Optional) Clear and cache Laravel config/routes/views
+php artisan optimize:clear && php artisan optimize
+
+# Start PHP-FPM
+php-fpm
