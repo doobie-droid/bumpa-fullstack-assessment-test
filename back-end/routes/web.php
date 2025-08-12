@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect('/documentation');
+    return '0K';
 });
 
 Route::view('/documentation', 'docs');

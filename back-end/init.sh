@@ -13,11 +13,16 @@ php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan migrate:fresh --env=testing
 
+
+
+# Clear Laravel config/routes/views
+php artisan optimize:clear
+
 # Run Auto Documenter
 php artisan scribe:generate
 
-# (Optional) Clear and cache Laravel config/routes/views
-php artisan optimize:clear && php artisan optimize
+# Cache Laravel config/routes/views
+php artisan optimize
 
 # Start PHP-FPM
 php-fpm

@@ -9,6 +9,27 @@ use App\Models\User;
 
 class AchievementController extends Controller
 {
+    /**
+     * Get a user's achievements and badge status by user ID.
+     *
+     * Returns the user's unlocked achievements, next available achievements,
+     * current badge, next badge, and remaining amount to unlock the next badge.
+     *
+     * @group Achievements
+     * @unauthenticated
+     *
+     * @response 200 {
+     *   "unlocked_achievements": ["First Purchase", "Big Spender"],
+     *   "next_available_achievements": ["Loyal Customer", "High Roller"],
+     *   "current_badge": "Bronze",
+     *   "next_badge": "Silver",
+     *   "remaining_to_unlock_next_badge": 500.00
+     * }
+     *
+     * @response 404 {
+     *   "message": "No query results for model [App\\Models\\User] 123e4567-e89b-12d3-a456-426614174000"
+     * }
+     */
     public function getUserAchievements(string $userId)
     {
         $user = User::with(['currentBadge', 'achievements.achievement'])->findOrFail($userId);
