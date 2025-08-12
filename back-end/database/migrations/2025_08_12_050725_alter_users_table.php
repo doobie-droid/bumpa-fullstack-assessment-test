@@ -24,6 +24,12 @@ return new class extends Migration
                 $table->foreign('current_badge_id')->references('id')->on('badges')->nullOnDelete();
             });
         }
+
+        if (!Schema::hasColumn('users', 'beneficiary_code')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->string('beneficiary_code')->nullable();
+            });
+        }
     }
 
     /**
@@ -41,6 +47,11 @@ return new class extends Migration
         if (Schema::hasColumn('users', 'total_spent')) {
             Schema::table('users', function (Blueprint $table) {
                 $table->dropColumn('total_spent');
+            });
+        }
+        if (Schema::hasColumn('users', 'beneficiary_code')) {
+            Schema::table('users', function (Blueprint $table) {
+                $table->dropColumn('beneficiary_code');
             });
         }
     }
