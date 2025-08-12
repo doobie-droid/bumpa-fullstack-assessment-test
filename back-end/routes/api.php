@@ -21,6 +21,9 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('users/{user}')->group(function () {
         Route::get('/achievements', [AchievementController::class, 'getUserAchievements']);
-        Route::post('/simulate-purchase', [PurchaseController::class, 'simulatePurchase']);
+    });
+    Route::prefix('purchases')->group(function () {
+        Route::get('/', [PurchaseController::class, 'index'])->name('purchase.index');
+        Route::post('/', [PurchaseController::class, 'simulatePurchase'])->name('purchase.create');
     });
 });

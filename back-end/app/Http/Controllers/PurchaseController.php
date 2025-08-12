@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StorePurchaseRequest;
 use App\Http\Requests\UpdatePurchaseRequest;
 use App\Models\Purchase;
+use Illuminate\Http\Request;
 
 class PurchaseController extends Controller
 {
@@ -13,54 +14,20 @@ class PurchaseController extends Controller
      */
     public function index()
     {
-        //
-    }
+        $purchases = Purchase::paginate(15);
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
+        return response()->json($purchases);
     }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(StorePurchaseRequest $request)
+    public function simulatePurchase(Request $request)
     {
-        //
-    }
+        $user = $request->user();
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Purchase $purchase)
-    {
-        //
-    }
+        $user->purchases()->create([
+            'amount' => rand(1000, 10000),
+            'items_count' => rand(1, 5),
+            'purchased_at' => now()
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Purchase $purchase)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(UpdatePurchaseRequest $request, Purchase $purchase)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Purchase $purchase)
-    {
-        //
+        return response()->json(['message' => 'Purchase simulated successfully']);
     }
 }
