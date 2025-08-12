@@ -5,6 +5,8 @@ set -e
 cp .env.example .env
 composer install
 
+chmod -R 777 /var/www/storage
+
 php artisan key:generate
 
 # Run Laravel migrations
