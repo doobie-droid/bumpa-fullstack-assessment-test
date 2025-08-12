@@ -16,6 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->string('type');
             $table->string('description');
+            $table->decimal("required_value", 15, 2);
             $table->timestamps();
         });
     }
