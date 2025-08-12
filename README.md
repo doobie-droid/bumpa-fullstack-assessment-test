@@ -1,22 +1,66 @@
-# BUMPA FULLSTACK ASSESSMENT TEST
+# Bumpa Application
 
-## Assessment Requirements
+Full-stack application with React frontend and backend API, containerized with Docker.
 
-See the detailed requirements here:  
-[MidLevel FullStack Engineer Assessment Requirements](MidLevel%20FullStack%20Engineer%20Assessment.pdf)
+## Quick Start
 
----
+### Prerequisites
+- Docker
+- Docker Compose
 
-## Setup Instructions
+### Running the Application
 
-This project is split into two parts:
+1. **Clone the repository and navigate to the project root**
+   ```bash
+   git clone https://github.com/doobie-droid/bumpa-fullstack-assessment-test
+   cd bumpa-fullstack-assessment-test
+   ```
 
-- **Frontend**: React/Vite app  
-  Setup instructions can be found in the [frontend/README.md](frontend/README.md)
+2. **Start all services**
+   ```bash
+   docker-compose up --build
+   ```
 
-- **Backend**: Laravel API  
-  Setup instructions can be found in the [backend/README.md](back-end/README.md)
+3. **Access the application**
+   - **Frontend (React)**: [http://localhost:5173](http://localhost:5173)
+   - **Backend API Documentation**: [http://localhost:8000](http://localhost:8000)
 
-Please follow the respective README files to get each part running.
+### Individual Services
 
----
+**Start specific services:**
+```bash
+# Backend + Database only
+docker-compose up --build app mysql
+
+# Frontend only
+docker-compose up --build frontend
+
+# Stop all services
+docker-compose down
+```
+
+**View logs:**
+```bash
+docker-compose logs app      # Backend logs
+docker-compose logs frontend # Frontend logs
+docker-compose logs mysql    # Database logs
+```
+
+## Project Structure
+
+```
+├── docker-compose.yml     # Docker orchestration
+├── frontend/             # React application
+│   ├── Dockerfile
+│   └── package.json
+└── backend/              # Backend API
+    ├── Dockerfile
+    └── nginx/           # Nginx configuration
+```
+
+## Environment
+
+- **Node.js**: 20
+- **Database**: MySQL
+- **Web Server**: Nginx
+- **Container Runtime**: Docker

@@ -1,0 +1,75 @@
+version: "3.7"
+
+services:
+  app:
+    build:
+      args:
+        user: bumpa
+        uid: 1000
+      context: ./back-end
+      dockerfile: Dockerfile
+    depends_on:
+      - mysql
+    ports:
+      - 8080:8080
+    environment:
+      - WAIT_HOSTS=mysql:3306
+      - WAIT_HOSTS_TIMEOUT=7200
+      - WAIT_SLEEP_INTERVAL=30
+      - WAIT_HOST_CONNECT_TIMEOUT=30
+      - TZ=Africa/Lagos
+    links:
+      - mysql
+    container_name: bumpa-api
+    restart: unless-stopped
+    tty: true
+    working_dir: /var/www
+    volumes:
+      - ./back-end:/var/www
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "5173:5173"
+    container_name: react-frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+    restart: unless-stopped
+
+  mysql:
+    image: mysql
+    restart: always
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "9099:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: bumpa
+    container_name: bumpa-mysql
+
+  nginx:
+    image: nginx:1.17-alpine
+    restart: unless-stopped
+    links:
+      - app
+      - frontend
+    ports:
+      - 8000:80
+    volumes:
+      - ./back-end:/var/www
+      - ./back-end/nginx/logs:/var/log/nginx
+      - ./back-end/nginx:/etc/nginx/conf.d
+    depends_on:
+      - mysql
+      - app
+      - frontend
+    container_name: bumpa-nginx
+
+volumes:
+  mysql_data:
