@@ -54,8 +54,33 @@ class User extends Authenticatable
         return $this->hasMany(Purchase::class);
     }
 
+    public function getUnlockedAchievements()
+    {
+        return $this->achievements()->with('achievement')->get()
+            ->pluck('achievement.name')->toArray();
+    }
+
+    public function getNextAvailableAchievements()
+    {
+        $unlockedIds = $this->achievements()->pluck('achievement_id');
+        return Achievement::whereNotIn('id', $unlockedIds)
+            ->pluck('name')->toArray();
+    }
     public function currentBadge(): BelongsTo
     {
         return $this->belongsTo(Badge::class, 'current_badge_id');
+    }
+    public function getNextBadge()
+    {
+        $currentLevel = $this->currentBadge ? $this->currentBadge->level : 0;
+        return Badge::where('level', $currentLevel + 1)->first();
+    }
+
+    public function getRemainingToUnlockNextBadge()
+    {
+        $nextBadge = $this->getNextBadge();
+        if (!$nextBadge) return 0;
+
+        return max(0, $nextBadge->required_spent - $this->total_spent);
     }
 }
