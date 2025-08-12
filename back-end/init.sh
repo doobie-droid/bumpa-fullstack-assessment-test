@@ -11,6 +11,7 @@ php artisan key:generate
 
 # Run Laravel migrations
 php artisan migrate:fresh --seed
+php artisan migrate:fresh --env=testing
 
 # (Optional) Clear and cache Laravel config/routes/views
 php artisan optimize:clear && php artisan optimize
