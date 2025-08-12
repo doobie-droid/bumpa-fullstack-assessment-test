@@ -1,6 +1,7 @@
 <?php
 
-namespace Tests\Feature;
+
+namespace Tests\Feature\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Response;
