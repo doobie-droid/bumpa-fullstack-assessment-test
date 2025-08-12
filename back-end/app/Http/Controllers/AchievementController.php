@@ -42,6 +42,12 @@ class AchievementController extends Controller
             'current_badge' => $user->currentBadge ? $user->currentBadge->name : 'None',
             'next_badge' => $nextBadge ? $nextBadge->name : 'None',
             'remaining_to_unlock_next_badge' => $user->getRemainingToUnlockNextBadge(),
+            'user_stats' => [
+                'total_spent' => $user->total_spent,
+                'purchase_count' => $user->purchases()->count(),
+                'current_badge_icon' => $user->currentBadge ? $user->currentBadge->icon : '🥉',
+                'next_badge_icon' => $nextBadge ? $nextBadge->icon : null,
+            ]
         ]);
     }
 }

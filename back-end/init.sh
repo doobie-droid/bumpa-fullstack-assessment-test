@@ -3,6 +3,7 @@ set -e
 
 
 cp .env.example .env
+cp .env.testing.example .env.testing
 composer install
 
 chmod -R 777 /var/www/storage
@@ -10,8 +11,8 @@ chmod -R 777 /var/www/storage
 php artisan key:generate
 
 # Run Laravel migrations
-php artisan migrate:fresh --seed
-php artisan migrate:fresh --env=testing
+php artisan migrate --seed --force
+php artisan migrate --env=testing --force
 
 
 
