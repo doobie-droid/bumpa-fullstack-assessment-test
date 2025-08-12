@@ -18,7 +18,6 @@ return new class extends Migration
 
             $table->foreign('user_id')->references('id')->on('users');
             $table->foreign('achievement_id')->references('id')->on('achievements');
-            $table->timestamp('unlocked_at');
             $table->timestamps();
         });
     }

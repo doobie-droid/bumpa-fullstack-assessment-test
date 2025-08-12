@@ -16,18 +16,6 @@ class UserAchievement extends Model
 
     protected $guarded = ['id'];
 
-    /**
-     * Get the attributes that should be cast.
-     *
-     * @return array<string, string>
-     */
-    protected function casts(): array
-    {
-        return [
-            'unlocked_at' => 'datetime',
-        ];
-    }
-
 
     public function user(): BelongsTo
     {
