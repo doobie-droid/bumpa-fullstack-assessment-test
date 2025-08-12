@@ -23,7 +23,7 @@ Full-stack application with React frontend and backend API, containerized with D
 
 3. **Access the application**
    - **Frontend (React)**: [http://localhost:5173](http://localhost:5173)
-   - **Backend API Documentation**: [http://localhost:8000](http://localhost:8000)
+   - **Backend API Documentation**: [http://localhost:8000/documentation](http://localhost:8000/documentation)
 
 ### Individual Services
 
