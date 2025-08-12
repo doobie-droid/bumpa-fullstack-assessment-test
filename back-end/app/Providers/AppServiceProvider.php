@@ -2,6 +2,8 @@
 
 namespace App\Providers;
 
+use App\Services\Contracts\PaymentServiceInterface;
+use App\Services\PaystackService;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -11,7 +13,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->registerInterfaces();
     }
 
     /**
@@ -20,5 +22,10 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         //
+    }
+
+    private function registerInterfaces()
+    {
+        $this->app->bind(PaymentServiceInterface::class, PaystackService::class);
     }
 }
